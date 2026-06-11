@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Citizen Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlroj8iE/cwxo3m7t/wQ3v8eGz+a3f0tqI3c5tF5+5j5G3o3i/o2Kx6e9h10TfQ/g1NqI8L5g5g5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            /* Main Blue Palette (for header, background, main content) */
+            --background-light-blue: #E0F2F7; /* Very light blue for overall background */
+            --header-blue: #A8D1E0; /* Muted blue for header */
+            --main-content-bg: #F0F5F9; /* A very light, almost white blue for main content area */
+            --content-section-darker-blue: #A8D1E0; /* NEW: Darker blue for content sections, same as header blue */
+
+            /* Distinct Sidebar Palette (Soft Gray/Beige) */
+            --sidebar-neutral-color: #F8F8F8; /* Very light, almost white gray for sidebar background */
+            --sidebar-link-text-neutral: #5A6D7F; /* Darker gray-blue for sidebar link text */
+            --sidebar-link-hover-neutral: #E6E6E6; /* Slightly darker gray for hover background */
+            --sidebar-link-active-neutral: #FFFFFF; /* Pure white for active link background on sidebar */
+            --sidebar-icon-color-neutral: #7B8D9F; /* Muted gray-blue for sidebar icons */
+
+            /* Text colors (unchanged for main content) */
+            --text-dark-blue: #364F6B; /* Dark blue for primary text (on light backgrounds) */
+            --text-muted-blue: #6A8EAE; /* Muted blue for secondary text (on light backgrounds) */
+            --text-on-dark-card: #364F6B; /* Text color for the new darker content cards */
+
+
+            /* Accent Color (Consistent with other pages for active states/buttons) */
+            --accent-blue-button: #007bff; /* Main accent blue */
+            --hover-blue-button: #0056b3;
+
+            /* Logout Button - Softened */
+            --logout-bg: #7B8D9F; /* NEW: Muted gray-blue for logout background */
+            --logout-hover-bg: #6A7B8C; /* NEW: Slightly darker gray-blue on hover */
+            --logout-text: #FFFFFF; /* NEW: White text for logout */
+
+            /* Shadow and Border refinements for softness */
+            --shadow-soft: rgba(0, 0, 0, 0.08); /* Lighter, more diffused shadow */
+            --border-soft-light: rgba(255, 255, 255, 0.4); /* NEW: Very light, translucent inner border for frosted effect */
+            --border-sidebar-neutral-light: rgba(0, 0, 0, 0.04); /* NEW: Even lighter, subtle border for the neutral sidebar */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light-blue);
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main";
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle background animation for aesthetic feel */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 15% 20%, rgba(125, 176, 224, 0.1) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 70%, rgba(77, 139, 187, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 95%, rgba(168, 209, 224, 0.06) 0%, transparent 60%);
+            animation: moveBackground 60s linear infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-5%, -5%); }
+        }
+
+        /* ----- HEADER STYLES ----- */
+        .dashboard-header {
+            grid-area: header;
+            background-color: var(--header-blue);
+            color: var(--text-dark-blue);
+            padding: 20px;
+            border-radius: 0 0 15px 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-soft);
+            width: 100%;
+            box-sizing: border-box;
+            backdrop-filter: blur(10px) brightness(1.08);
+            -webkit-backdrop-filter: blur(10px) brightness(1.08);
+            border: 1px solid var(--border-soft-light); /* Lighter border */
+            border-top: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .header-logo {
+            flex-shrink: 0;
+        }
+
+        .header-logo img {
+            max-width: 70px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-content {
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 0.8px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+            color: var(--text-dark-blue);
+        }
+
+        .welcome-message {
+            font-size: 1.3em;
+            margin-top: 10px;
+            font-weight: 400;
+            color: var(--text-muted-blue);
+        }
+
+        /* ----- SIDEBAR STYLES ----- */
+        .dashboard-sidebar {
+            grid-area: sidebar;
+            background-color: var(--sidebar-neutral-color);
+            padding: 20px 0;
+            box-shadow: 4px 0 15px var(--shadow-soft);
+            backdrop-filter: blur(10px) brightness(1.02);
+            -webkit-backdrop-filter: blur(10px) brightness(1.02);
+            border-right: 1px solid var(--border-sidebar-neutral-light); /* Lighter border */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .sidebar-nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--sidebar-link-text-neutral);
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid transparent;
+        }
+
+        .sidebar-nav a .fas {
+            margin-right: 15px;
+            font-size: 1.3em;
+            color: var(--sidebar-icon-color-neutral);
+            transition: color 0.3s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: var(--sidebar-link-hover-neutral);
+            color: var(--sidebar-link-text-neutral);
+            border-left-color: var(--accent-blue-button);
+        }
+
+        .sidebar-nav a:hover .fas {
+            color: var(--accent-blue-button);
+        }
+
+        /* Active link styling */
+        .sidebar-nav a.active {
+            background-color: var(--sidebar-link-active-neutral);
+            color: var(--accent-blue-button);
+            font-weight: 600;
+            border-left-color: var(--accent-blue-button);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-nav a.active .fas {
+            color: var(--accent-blue-button);
+        }
+
+        /* Logout link specific styling */
+        .sidebar-nav .logout-item {
+            margin-top: 40px;
+            width: 100%;
+        }
+        .sidebar-nav .logout-item a {
+            background-color: var(--logout-bg); /* Changed background */
+            color: var(--logout-text); /* Changed text color */
+            font-weight: 500;
+            border-left-color: transparent;
+        }
+
+        .sidebar-nav .logout-item a:hover {
+            background-color: var(--logout-hover-bg); /* Changed hover background */
+            color: var(--logout-text); /* Kept text color */
+            border-left-color: transparent;
+        }
+        .sidebar-nav .logout-item a .fas {
+            color: var(--logout-text); /* Kept icon color */
+        }
+
+        /* ----- MAIN CONTENT AREA STYLES ----- */
+        .dashboard-main-content {
+            grid-area: main;
+            background-color: var(--main-content-bg);
+            padding: 30px;
+            margin: 20px;
+            margin-left: 0;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-soft);
+            backdrop-filter: blur(10px) brightness(1.08);
+            -webkit-backdrop-filter: blur(10px) brightness(1.08);
+            border: 1px solid var(--border-soft-light); /* Lighter border */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            color: var(--text-dark-blue);
+            font-size: 1.1em;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Additional content you might add in the main area */
+        .content-section {
+            background-color: var(--content-section-darker-blue); /* NEW: Darker background for content sections */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            width: 80%;
+            max-width: 600px;
+            text-align: left;
+            border: 1px solid var(--border-soft-light); /* Lighter border */
+            position: relative;
+            z-index: 2;
+        }
+        .content-section h2 {
+            color: var(--text-on-dark-card); /* Ensure good contrast on darker card */
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        .content-section p {
+            color: var(--text-on-dark-card); /* Ensure good contrast on darker card */
+            line-height: 1.6;
+        }
+
+
+        /* ----- Responsive Adjustments ----- */
+        @media (max-width: 768px) {
+            body {
+                grid-template-areas:
+                    "header header"
+                    "sidebar sidebar"
+                    "main main";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+
+            .dashboard-header {
+                padding: 15px 10px;
+                border-radius: 0 0 10px 10px;
+                margin-bottom: 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header-logo img {
+                max-width: 60px;
+            }
+
+            .dashboard-header h1 {
+                font-size: 2.2em;
+            }
+            .welcome-message {
+                font-size: 1.1em;
+            }
+
+            .dashboard-sidebar {
+                width: 100%;
+                padding: 15px 0;
+                border-right: none;
+                border-bottom: 1px solid var(--border-sidebar-neutral-light); /* Lighter border */
+                box-shadow: 0 4px 10px var(--shadow-soft);
+                flex-direction: row;
+                overflow-x: auto;
+                justify-content: flex-start;
+                padding-top: 15px;
+            }
+
+            .sidebar-nav ul {
+                display: flex;
+                flex-direction: row;
+                white-space: nowrap;
+                gap: 15px;
+                padding: 0 10px;
+                flex-grow: 1;
+            }
+            .sidebar-nav li {
+                flex-shrink: 0;
+                margin-bottom: 0;
+            }
+
+            .sidebar-nav a {
+                padding: 10px 15px;
+                font-size: 0.95em;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+                flex-direction: column;
+                justify-content: center;
+                gap: 5px;
+            }
+            .sidebar-nav a .fas {
+                margin-right: 0;
+                font-size: 1.1em;
+            }
+            .sidebar-nav a:hover {
+                border-left-color: transparent;
+                border-bottom-color: var(--accent-blue-button);
+            }
+            .sidebar-nav a.active {
+                border-left-color: transparent;
+                border-bottom-color: var(--accent-blue-button);
+            }
+
+            .sidebar-nav .logout-item {
+                margin-top: 0;
+                margin-left: auto;
+                border-bottom-color: transparent;
+            }
+
+
+            .dashboard-main-content {
+                margin: 0 20px 20px 20px;
+                padding: 25px;
+                border-radius: 10px;
+            }
+
+            .content-section {
+                width: 95%;
+                padding: 20px;
+            }
+            .content-section h2 {
+                font-size: 1.6em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-header h1 {
+                font-size: 1.8em;
+            }
+            .welcome-message {
+                font-size: 0.9em;
+            }
+
+            .dashboard-sidebar {
+                padding: 10px 0;
+            }
+            .sidebar-nav a {
+                padding: 8px 10px;
+                font-size: 0.85em;
+            }
+            .sidebar-nav a .fas {
+                font-size: 1em;
+            }
+            .dashboard-main-content {
+                margin: 0 15px 15px 15px;
+                padding: 20px;
+            }
+            .content-section {
+                padding: 15px;
+            }
+            .content-section h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div class="header-logo">
+            <img src="https://via.placeholder.com/70x70?text=AppLogo" alt="Application Logo">
+        </div>
+        <div class="header-content">
+            <h1>Citizen Dashboard</h1>
+            <p class="welcome-message">Welcome Citizen!</p>
+        </div>
+    </header>
+
+    <nav class="dashboard-sidebar">
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="Survey.html" class="active"><i class="fas fa-clipboard-list"></i> Participate In Surveys</a></li>
+                <li><a href="ViewSurveyDataUser.jsp"><i class="fas fa-chart-bar"></i> View Submitted Info</a></li>
+                <li><a href="ChangePassword.html"><i class="fas fa-key"></i> Change Password</a></li>
+                <li class="logout-item"><a href="index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-main-content">
+        <div class="content-section">
+            <h2>Welcome to Your Citizen Portal!</h2>
+            <p>This is your personal dashboard where you can easily participate in surveys and keep track of all the information you've submitted.</p>
+            <p>Your contribution is valuable in shaping our community. Thank you for being an active citizen!</p>
+        </div>
+        <div class="content-section">
+            <h2>Quick Access</h2>
+            <p>Use the navigation panel on the left to quickly jump to different sections of your dashboard.</p>
+        </div>
+        </main>
+
+    <script>
+        // JavaScript to highlight the active link in the sidebar
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname.split('/').pop(); // Get current page filename
+            const navLinks = document.querySelectorAll('.sidebar-nav a');
+
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href').split('/').pop();
+                if (linkPath === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active'); // Ensure only one is active
+                }
+            });
+        });
+    </script>
+</body>
+</html>

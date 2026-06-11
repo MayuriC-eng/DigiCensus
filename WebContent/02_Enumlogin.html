@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enumerator Login</title>
+<link
+	href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+	rel="stylesheet">
+<style>
+:root {
+	/* Palette based on the provided image */ -
+	-soft-blue-bg: #E0F2F7; /* Lightest blue for background */ -
+	-medium-blue-card: #CDE7F0;
+	/* Slightly darker blue for card background */ -
+	-dark-blue-text: #364F6B; /* Deep blue for primary text/headers */ -
+	-accent-blue-button: #7DB0E0;
+	/* A soft, gentle vibrant blue for buttons */ -
+	-hover-blue-button: #639CCF; /* Darker blue on button hover */ -
+	-input-border: #A8D1E0; /* Border color for inputs */ -
+	-placeholder-text: #6A8EAE; /* Placeholder text color */ -
+	-link-blue: #2A60A0; /* Stronger blue for links */ -
+	-shadow-color: rgba(54, 79, 107, 0.2); /* Soft shadow from dark blue */
+	-
+	-error-bg: #FFEBEE; /* Light red for error messages */ -
+	-error-text: #D32F2F; /* Dark red for error text */
+}
+
+body {
+	font-family: 'Montserrat', sans-serif;
+	/* A more modern, aesthetic font */
+	background-color: var(- -soft-blue-bg);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	margin: 0;
+	overflow: hidden; /* Prevent scrollbar from background effects */
+	position: relative; /* For pseudo-elements */
+}
+
+/* Subtle background animation for aesthetic feel */
+body::before {
+	content: '';
+	position: absolute;
+	top: -20%;
+	left: -20%;
+	width: 140%;
+	height: 140%;
+	background: radial-gradient(circle at 10% 10%, rgba(125, 176, 224, 0.15)
+		0%, transparent 40%),
+		radial-gradient(circle at 90% 80%, rgba(77, 139, 187, 0.1) 0%,
+		transparent 50%),
+		radial-gradient(circle at 50% 0%, rgba(168, 209, 224, 0.08) 0%,
+		transparent 60%);
+	animation: moveBackground 40s linear infinite alternate;
+	z-index: -1;
+}
+
+@
+keyframes moveBackground { 0% {
+	transform: translate(0, 0);
+}
+
+100%
+{
+transform
+:
+ 
+translate
+(-10%
+,
+-10%);
+}
+}
+.login-container {
+	background-color: var(- -medium-blue-card);
+	padding: 40px; /* Increased padding */
+	border-radius: 15px; /* More rounded corners */
+	box-shadow: 0 8px 25px var(- -shadow-color);
+	/* Stronger, softer shadow */
+	width: 380px; /* Slightly wider */
+	max-width: 90%; /* Ensure responsiveness */
+	text-align: center;
+	box-sizing: border-box; /* Include padding in width */
+	border: 1px solid rgba(255, 255, 255, 0.5); /* Soft inner border */
+	backdrop-filter: blur(8px) brightness(1.05); /* Frosted glass effect */
+	-webkit-backdrop-filter: blur(8px) brightness(1.05);
+}
+
+.login-container h2 {
+	color: var(- -dark-blue-text);
+	margin-bottom: 30px; /* Increased margin */
+	font-size: 2.2em; /* Larger title */
+	font-family: 'Playfair Display', serif; /* Elegant font for title */
+	letter-spacing: 0.5px;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+	margin-bottom: 25px; /* Increased margin */
+	text-align: left;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 10px; /* Increased margin */
+	color: var(- -dark-blue-text);
+	font-weight: 500; /* Slightly bolder */
+	font-size: 0.95em;
+}
+
+.form-group input[type="email"], .form-group input[type="password"] {
+	width: 100%; /* Full width within padding */
+	padding: 14px; /* Increased padding */
+	border: 1px solid var(- -input-border);
+	border-radius: 8px; /* More rounded */
+	box-sizing: border-box;
+	font-size: 1em;
+	color: var(- -dark-blue-text);
+	background-color: rgba(255, 255, 255, 0.7);
+	/* Slightly translucent background */
+	transition: border-color 0.3s ease, background-color 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+.form-group input[type="email"]::placeholder, .form-group input[type="password"]::placeholder
+	{
+	color: var(- -placeholder-text);
+	opacity: 0.8; /* Slightly more visible */
+}
+
+.form-group input[type="email"]:focus, .form-group input[type="password"]:focus
+	{
+	outline: none;
+	border-color: var(- -accent-blue-button);
+	background-color: rgba(255, 255, 255, 0.9);
+	box-shadow: 0 0 0 3px rgba(125, 176, 224, 0.3); /* Soft focus glow */
+}
+
+.form-group input[type="submit"] {
+	width: 100%;
+	padding: 15px; /* Increased padding */
+	background-color: var(- -accent-blue-button);
+	color: white;
+	border: none;
+	border-radius: 8px; /* More rounded */
+	cursor: pointer;
+	font-size: 1.15em; /* Slightly larger text */
+	font-weight: 600; /* Bolder */
+	transition: background-color 0.3s ease, transform 0.2s ease;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+	/* Subtle shadow for button */
+}
+
+.form-group input[type="submit"]:hover {
+	background-color: var(- -hover-blue-button);
+	transform: translateY(-2px); /* Slight lift effect */
+	box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.registration-links {
+	margin-top: 30px; /* Space above links */
+	font-size: 0.95em;
+	color: var(- -dark-blue-text);
+}
+
+.registration-links a {
+	color: var(- -link-blue);
+	text-decoration: none;
+	font-weight: 600;
+	transition: color 0.3s ease;
+}
+
+.registration-links a:hover {
+	color: var(- -hover-blue-button);
+	text-decoration: underline;
+}
+
+.error-message {
+	color: var(- -error-text);
+	background-color: var(- -error-bg);
+	border: 1px solid var(- -error-text);
+	padding: 12px;
+	border-radius: 8px;
+	margin-top: 20px;
+	font-size: 0.9em;
+	text-align: center;
+	opacity: 0; /* Hidden by default */
+	max-height: 0;
+	overflow: hidden;
+	transition: opacity 0.4s ease-out, max-height 0.4s ease-out;
+}
+
+.error-message.show {
+	opacity: 1;
+	max-height: 100px; /* Enough to show content */
+	margin-bottom: 20px; /* Add margin when visible */
+}
+</style>
+</head>
+<body>
+	<div class="login-container">
+		<h2>Enumerator Login</h2>
+		<form action="EnumLogin" method="post">
+			<div class="form-group">
+				<label for="eemail">ID or Email:</label> <input type="email"
+					id="eemail" name="eemail" required
+					placeholder="Enter your ID or Email">
+			</div>
+			<div class="form-group">
+				<label for="epassword">Password:</label> <input type="password"
+					id="epassword" name="epassword" required
+					placeholder="Enter your password">
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Login">
+			</div>
+			<div class="registration-links">
+				<p>
+					New Registration? <a href="03_enumRegister.html">Register here</a>
+				</p>
+				<p>
+					<a href="index.html">Back to Home</a>
+				</p>
+			</div>
+		</form>
+	</div>
+
+	<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const errorMessageDiv = document.getElementById('errorMessage');
+
+            if (error && errorMessageDiv) {
+                errorMessageDiv.textContent = decodeURIComponent(error);
+                errorMessageDiv.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

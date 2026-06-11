@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Error | Dashboard Link</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlroj8iE/cwxo3m7t/wQ3v8eGz+a3f0tqI3c5tF5+5j5G3o3i/o2Kx6e9h10TfQ/g1NqI8L5g5g5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            /* Palette based on the provided image - soft blues */
+            --background-light-blue: #E0F2F7; /* Very light blue for overall background */
+            --background-darker-blue: #CDE7F0; /* Slightly darker blue for gradients */
+            --header-blue: #A8D1E0; /* Muted blue for container */
+            --main-content-bg: #F0F5F9; /* A very light, almost white blue */
+
+            /* Text colors */
+            --text-dark-blue: #364F6B; /* Dark blue for primary text */
+            --text-muted-blue: #6A8EAE; /* Muted blue for secondary text */
+            --text-light: #F0F5F9; /* Light text for darker backgrounds */
+
+            /* Accent/Button colors */
+            --accent-blue-button: #007bff; /* Main accent blue for buttons/active states */
+            --hover-blue-button: #0056b3; /* Darker blue on hover */
+
+            /* Error specific colors */
+            --error-text-color: #DC3545; /* A standard, clear red for error messages */
+            --error-pattern-color: rgba(77, 139, 187, 0.1); /* Subtle blue for background pattern */
+
+            /* Shadow and Border refinements */
+            --shadow-soft: rgba(0, 0, 0, 0.1); /* Lighter, more diffused shadow */
+            --border-soft: rgba(255, 255, 255, 0.7); /* More opaque inner border for frosted effect */
+            --border-error-container: rgba(255, 255, 255, 0.5); /* Slightly more visible border for error container */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Blue gradient, consistent with your app */
+            background: linear-gradient(135deg, var(--background-light-blue) 0%, var(--background-darker-blue) 100%);
+            font-family: 'Montserrat', sans-serif; /* Changed to Montserrat */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Glassmorphism container for the message */
+        .error-container {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.25); /* More subtle transparency for blue theme */
+            border-radius: 20px;
+            box-shadow: 0 8px 24px var(--shadow-soft); /* Using defined shadow variable */
+            padding: 40px 30px;
+            max-width: 450px;
+            width: 90%;
+            z-index: 1;
+            position: relative;
+            animation: fadeInScale 0.8s ease-out forwards;
+            border: 1px solid var(--border-error-container); /* Soft inner border */
+        }
+
+        /* Subtle pattern on the container (now blue-toned) */
+        .error-container::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background-image:
+                repeating-linear-gradient(45deg, var(--error-pattern-color) 0px, var(--error-pattern-color) 2px, transparent 2px, transparent 4px),
+                repeating-linear-gradient(-45deg, var(--error-pattern-color) 0px, var(--error-pattern-color) 2px, transparent 2px, transparent 4px);
+            background-size: 10px 10px;
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.7;
+            animation: subtlePulse 5s infinite alternate;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif; /* Changed to Playfair Display for heading */
+            font-size: 2.2em; /* Adjusted size for impact */
+            color: var(--error-text-color); /* Retain clear red for error, but within palette */
+            margin-bottom: 25px;
+            font-weight: 700;
+            animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+            transform-origin: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05); /* Subtle text shadow */
+        }
+
+        p { /* Added for potential additional message text */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1em;
+            color: var(--text-dark-blue);
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Link Styling (now uses blue accent) */
+        .dashboard-link {
+            display: inline-block;
+            padding: 12px 25px;
+            margin-top: 20px;
+            /* Blue accent button background */
+            background-color: var(--accent-blue-button);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1em;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4); /* Blue-toned shadow */
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+        }
+
+        .dashboard-link:hover {
+            transform: translateY(-3px);
+            background-color: var(--hover-blue-button);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+        }
+
+        .dashboard-link:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+        }
+
+        /* Keyframe Animations (consistent with other pages) */
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes subtlePulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1.01);
+                opacity: 0.8;
+            }
+        }
+
+        /* Shake animation for the error message */
+        @keyframes shake {
+            10%, 90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+            20%, 80% {
+                transform: translate3d(2px, 0, 0);
+            }
+            30%, 50%, 70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+            40%, 60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .error-container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            p {
+                font-size: 1em;
+            }
+            .dashboard-link {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-container">
+    <h1>Oops! Something went wrong...</h1>
+    <p>There was an issue processing your request. Please go back to the dashboard and try again.</p>
+    <a href="04_adminDashboard.html" class="dashboard-link">Go To The Dashboard</a>
+</div>
+
+</body>
+</html>

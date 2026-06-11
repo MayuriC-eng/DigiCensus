@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Welcome to DigiCensus Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<style>
+    /* Soft Light Ocean Blue Palette */
+    /* Primary Background Blue: #E0F2F7 (very light, serene) */
+    /* Card Background/Subtle Elements: #F0F8FA (almost white) */
+    /* Accent Blues for Buttons/Links/Highlights: #81D4FA (light), #2196F3 (medium) */
+    /* Text Colors: #333d4d (dark muted blue/grey), #5D728A (muted blue for labels) */
+    /* Complementary Green for Heading (optional, or revert to blue): #4CAF50 */
+
+    /* Global Styles & Body Background */
+    body {
+        font-family: 'Montserrat', sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+
+        /* Soft Light Ocean Blue background */
+        background-color: #E0F2F7; /* Very light, serene blue */
+        background-image: linear-gradient(to bottom right, #E0F2F7, #D3EEF5); /* Gentle, lighter gradient */
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-attachment: fixed;
+        color: #333d4d; /* Dark muted blue/grey for primary text */
+        position: relative;
+    }
+
+    /* Subtle background pattern (lighter version, like gentle water ripples or soft clouds) */
+    body::before {
+        content: '';
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            45deg,
+            rgba(194, 231, 240, 0.3) 0%, /* Light Accent Blue with more transparency */
+            rgba(208, 230, 238, 0.1) 50%, /* Even lighter, almost white with high transparency */
+            rgba(194, 231, 240, 0.3) 100%
+        );
+        opacity: 0.8; /* Slightly more visible on light background */
+        z-index: -1;
+        animation: gentleRuffle 30s linear infinite alternate; /* Slightly slower */
+        pointer-events: none;
+    }
+
+    @keyframes gentleRuffle {
+        0% { transform: translate(0%, 0%) rotate(-1deg); } /* Very subtle rotation */
+        25% { transform: translate(3%, -3%) rotate(2deg); }
+        50% { transform: translate(0%, 7%) rotate(-1deg); }
+        75% { transform: translate(-3%, -3%) rotate(1deg); }
+        100% { transform: translate(0%, 0%) rotate(-1deg); }
+    }
+
+    /* Main Container (soft, almost white background and light shadow) */
+    .main-container {
+        display: flex;
+        width: 95%;
+        max-width: 1200px;
+        min-height: 80vh;
+        background-color: #F0F8FA; /* Even lighter blue for the card, almost white */
+        border-radius: 18px; /* Slightly more rounded */
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Softer shadow */
+        overflow: hidden;
+        animation: fadeInScale 0.8s ease-out forwards;
+        position: relative;
+        z-index: 1;
+        border: 1px solid #D0E6EE; /* Very subtle light blue border */
+    }
+
+    /* Left Sidebar (softer background and shadow) */
+    .left-sidebar {
+        width: 280px;
+        background-color: #ECF7FB; /* Very light blue for sidebar */
+        padding: 30px 0;
+        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08); /* Softer shadow */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        border-right: 1px solid #D0E6EE; /* Light separator */
+    }
+
+    .sidebar-heading {
+        font-size: 1.6em;
+        color: #2196F3; /* Medium ocean blue for heading */
+        margin-bottom: 25px;
+        font-weight: 700;
+        text-align: center;
+        text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.05);
+    }
+
+    .sidebar-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 200px;
+        height: 120px;
+        background-color: #81D4FA; /* Light ocean blue for buttons */
+        color: #333d4d; /* Dark muted text for buttons */
+        text-decoration: none;
+        border-radius: 10px;
+        font-size: 1.1em;
+        font-weight: 600;
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1); /* Softer button shadow */
+        border: 1px solid transparent;
+    }
+
+    .sidebar-option:hover {
+        background-color: #2196F3; /* Medium ocean blue on hover */
+        color: #F0F8FA; /* Light text on hover */
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 5px 12px rgba(33, 150, 243, 0.2); /* Soft blue shadow on hover */
+        border-color: #2196F3; /* Medium ocean blue border on hover */
+    }
+
+    .sidebar-option .fas {
+        font-size: 2.5em;
+        margin-bottom: 8px;
+    }
+
+    /* Main Content Area (Centered Quote with softer styling) */
+    .main-content-area {
+        flex: 1;
+        padding: 60px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+    }
+
+    /* Decorative circles (even more subtle, in light ocean blue tones) */
+    .main-content-area::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        left: -40px;
+        width: 120px;
+        height: 120px;
+        background-color: rgba(129, 212, 250, 0.1); /* Light ocean blue, very transparent */
+        border-radius: 50%;
+        z-index: 0;
+        animation: floatEffect 7s ease-in-out infinite alternate;
+    }
+    .main-content-area::after {
+        content: '';
+        position: absolute;
+        bottom: -40px;
+        right: -40px;
+        width: 90px;
+        height: 90px;
+        background-color: rgba(33, 150, 243, 0.08); /* Medium ocean blue, very transparent */
+        border-radius: 50%;
+        z-index: 0;
+        animation: floatEffect 9s ease-in-out infinite alternate reverse;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #2196F3; /* Medium ocean blue for main heading */
+        margin-bottom: 15px;
+        line-height: 1.3;
+        font-weight: 700;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1); /* Softer shadow */
+    }
+
+    /* Quote Text (refined for softer look) */
+    .quote-text {
+        font-size: 1.4em;
+        color: #5D728A; /* Muted blue for quote text */
+        font-style: italic;
+        margin-bottom: 30px;
+        max-width: 600px;
+        position: relative;
+        z-index: 1;
+        opacity: 0.9;
+        font-weight: 400;
+        text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.05); /* Softer text shadow */
+    }
+
+    /* Keyframe Animations (kept soft) */
+    @keyframes fadeInScale {
+        from {
+            opacity: 0;
+            transform: scale(0.99);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes floatEffect {
+        0% { transform: translate(0, 0); }
+        50% { transform: translate(8px, 8px); }
+        100% { transform: translate(0, 0); }
+    }
+
+    /* Responsive Adjustments (adjusted colors for responsiveness) */
+    @media (max-width: 992px) {
+        .main-container {
+            flex-direction: column;
+            min-height: auto;
+            width: 98%;
+            border-radius: 10px;
+        }
+        .left-sidebar {
+            width: 100%;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); /* Softer shadow */
+            gap: 10px;
+            border-right: none;
+            border-bottom: 1px solid #D0E6EE; /* Light border */
+        }
+        .sidebar-heading {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+        .sidebar-option {
+            width: 140px;
+            height: 90px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .sidebar-option .fas {
+            font-size: 2em;
+            margin-bottom: 6px;
+        }
+        .main-content-area {
+            padding: 30px 20px;
+        }
+        .main-content-area h1 {
+            font-size: 2.2em;
+        }
+        .quote-text {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .main-container {
+            border-radius: 0;
+        }
+        .left-sidebar {
+            flex-direction: column;
+            padding: 10px 0;
+            gap: 8px;
+        }
+        .sidebar-option {
+            width: 95%;
+            height: 80px;
+        }
+        .sidebar-option .fas {
+            font-size: 1.8em;
+        }
+        .main-content-area::before, .main-content-area::after, body::before {
+            display: none; /* Remove background effects on very small screens */
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="left-sidebar">
+        <div class="sidebar-heading">DigiCensus Roles</div>
+        <a href="01_adminlogin.html" class="sidebar-option">
+            <i class="fas fa-user-tie"></i> Admin Login
+        </a>
+        <a href="02_Enumlogin.html" class="sidebar-option">
+            <i class="fas fa-user-friends"></i> Enumerator Login
+        </a>
+        <a href="06_userLogin.html" class="sidebar-option">
+            <i class="fas fa-user"></i> Citizen Access
+        </a>
+    </div>
+
+    <div class="main-content-area">
+        <h1>Welcome to DigiCensus! </h1>
+        <p class="quote-text">"Unlocking insights, empowering communities, building the future."</p>
+    </div>
+</div>
+
+</body>
+</html>

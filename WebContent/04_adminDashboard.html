@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-Fo3rlroj8iE/cwxo3m7t/wQ3v8eGz+a3f0tqI3c5tF5+5j5G3o3i/o2Kx6e9h10TfQ/g1NqI8L5g5g5g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Soft Blue Light Ocean Blue Palette (Default Mode) */
+        :root {
+            --background-deep-blue: #E0F2F7; /* Very light, serene blue - acting as the main background now */
+            --section-dark-blue: #D3EEF5; /* Slightly deeper light blue for headers/sidebars */
+            --main-content-blue: #F0F8FA; /* Almost white/very light blue for main content area */
+            --card-blue: #ECF7FB; /* Very light blue for cards, softer than content area */
+
+            --text-light: #333d4d; /* Dark muted blue for primary text */
+            --text-muted: #5D728A; /* Muted blue for secondary text */
+
+            --accent-light-blue: #81D4FA; /* A soft, light ocean blue for accents/icons */
+            --accent-vibrant-blue: #2196F3; /* A medium, vibrant ocean blue for key elements */
+
+            --border-subtle: rgba(0, 0, 0, 0.05); /* Very subtle dark border for light theme */
+            --shadow-strong: rgba(0, 0, 0, 0.1); /* Lighter, softer shadow */
+            --shadow-subtle: rgba(0, 0, 0, 0.05);
+
+            --accent-green: #4CAF50; /* Fresh green for success */
+            --accent-red: #EF5350; /* Clear red for errors/logout */
+            --accent-orange: #FFB300;
+        }
+
+        /* EVEN LIGHTER Mode Palette (Activated by .light-mode class, but essentially just a brighter variant of the soft blue) */
+        body.light-mode { /* Renaming to .bright-ocean-mode might be clearer, but sticking to existing class */
+            --background-deep-blue: #F8FCFE; /* Even brighter, almost pure white background */
+            --section-dark-blue: #E0F2F7; /* Moves to the lighter primary background color */
+            --main-content-blue: #FFFFFF; /* Pure white for main content */
+            --card-blue: #F8FCFE; /* Very light blue/white for cards */
+
+            --text-light: #283C4D; /* Slightly darker text for even more contrast */
+            --text-muted: #4A5B6B; /* Slightly darker muted text */
+
+            --accent-light-blue: #4F708C; /* A slightly deeper medium blue for accents */
+            --accent-vibrant-blue: #0D47A1; /* A deeper, strong ocean blue */
+
+            --border-subtle: rgba(0, 0, 0, 0.03); /* Even more subtle border */
+            --shadow-strong: rgba(0, 0, 0, 0.08); /* Even lighter shadows */
+            --shadow-subtle: rgba(0, 0, 0, 0.03);
+
+            --accent-green: #388E3C;
+            --accent-red: #D32F2F;
+            --accent-orange: #F57C00;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-deep-blue);
+            color: var(--text-light);
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "sidebar main";
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+            /* Background gradients and patterns for soft ocean feel */
+            background-image: linear-gradient(135deg, rgba(224, 242, 247, 0.6) 0%, transparent 50%),
+                              radial-gradient(circle at top right, rgba(129, 212, 250, 0.2) 0%, transparent 60%),
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.06"><circle cx="20" cy="20" r="1.5" fill="%235D728A"/><circle cx="80" cy="50" r="1.2" fill="%235D728A"/><circle cx="50" cy="90" r="1.8" fill="%235D728A"/><circle cx="10" cy="60" r="1.0" fill="%235D728A"/><circle cx="90" cy="10" r="1.4" fill="%235D728A"/></svg>');
+            background-size: 150% 150%, 100% 100%, 12% 12%;
+            background-position: 0% 0%, 0% 0%, 0 0;
+            background-repeat: no-repeat, no-repeat, repeat;
+            animation: backgroundPan 90s linear infinite alternate;
+        }
+
+        /* Adjusted background for the "even lighter" mode */
+        body.light-mode {
+            background-image: linear-gradient(135deg, rgba(248, 252, 254, 0.6) 0%, transparent 50%),
+                              radial-gradient(circle at top right, rgba(79, 112, 140, 0.2) 0%, transparent 60%),
+                              url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.04"><circle cx="20" cy="20" r="1.5" fill="%234A5B6B"/><circle cx="80" cy="50" r="1.2" fill="%234A5B6B"/><circle cx="50" cy="90" r="1.8" fill="%234A5B6B"/><circle cx="10" cy="60" r="1.0" fill="%234A5B6B"/><circle cx="90" cy="10" r="1.4" fill="%234A5B6B"/></svg>');
+            background-size: 150% 150%, 100% 100%, 12% 12%;
+            background-position: 0% 0%, 0% 0%, 0 0;
+            background-repeat: no-repeat, no-repeat, repeat;
+        }
+
+        @keyframes backgroundPan {
+            0% { background-position: 0% 0%, 100% 100%, 0 0; }
+            100% { background-position: 100% 100%, 0% 0%, 50px 50px; }
+        }
+
+        /* ----- HEADER STYLES ----- */
+        .dashboard-header {
+            grid-area: header;
+            background-color: var(--section-dark-blue); /* Lighter section blue */
+            color: var(--text-light);
+            padding: 25px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-strong); /* Softer shadow */
+            backdrop-filter: blur(8px) brightness(1.02); /* Less intense blur/brightness */
+            -webkit-backdrop-filter: blur(8px) brightness(1.02);
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(33, 150, 243, 0.1); /* Vibrant accent blue with transparency */
+            filter: blur(20px); /* Softer blur */
+            z-index: 0;
+        }
+
+        .dashboard-header h1 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 1.5px;
+            color: var(--accent-vibrant-blue); /* Use vibrant accent blue for heading */
+            text-shadow: 0 0 8px rgba(33, 150, 243, 0.3); /* Softer, blue-tinted shadow */
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-message {
+            font-size: 1.3em;
+            margin-top: 15px;
+            color: var(--text-muted); /* Muted text color */
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        /* Mode Toggle Button */
+        .mode-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8em;
+            color: var(--accent-light-blue); /* Light accent blue for icon */
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 50%;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+        }
+
+        .mode-toggle:hover {
+            background-color: rgba(33, 150, 243, 0.1); /* Subtle blue hover */
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Light mode toggle adjustment for the "even lighter" mode */
+        body.light-mode .mode-toggle {
+            color: var(--accent-vibrant-blue); /* Darker icon in even lighter mode */
+            background-color: rgba(79, 112, 140, 0.1); /* Subtle darker blue background */
+        }
+
+        body.light-mode .mode-toggle:hover {
+            background-color: rgba(79, 112, 140, 0.2);
+        }
+
+        /* ----- SIDEBAR STYLES ----- */
+        .dashboard-sidebar {
+            grid-area: sidebar;
+            background-color: var(--section-dark-blue); /* Lighter section blue */
+            padding: 20px 0;
+            box-shadow: 4px 0 15px var(--shadow-strong); /* Softer shadow */
+            backdrop-filter: blur(8px) brightness(1.02);
+            -webkit-backdrop-filter: blur(8px) brightness(1.02);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            text-align: center;
+            padding: 15px 0 25px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-logo img {
+            max-width: 120px;
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(33, 150, 243, 0.2); /* Soft blue glow */
+            transition: transform 0.3s ease;
+        }
+
+        body.light-mode .sidebar-logo img {
+            box-shadow: 0 0 10px rgba(13, 71, 161, 0.2); /* Deeper blue glow for even lighter mode */
+        }
+
+        .sidebar-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .sidebar-nav ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            color: var(--text-light); /* Darker text for links */
+            text-decoration: none;
+            font-size: 1.05em;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid transparent;
+        }
+
+        .sidebar-nav a .fa-solid {
+            margin-right: 15px;
+            font-size: 1.2em;
+            color: var(--accent-light-blue); /* Light accent blue for icons */
+            transition: color 0.3s ease;
+        }
+
+        .sidebar-nav a:hover {
+            background-color: rgba(33, 150, 243, 0.1); /* Soft blue hover */
+            color: var(--accent-vibrant-blue); /* Vibrant accent blue on hover */
+            border-left-color: var(--accent-vibrant-blue);
+        }
+
+        .sidebar-nav a:hover .fa-solid {
+            color: var(--accent-vibrant-blue);
+        }
+
+        /* Active link styling */
+        .sidebar-nav a.active {
+            background-color: var(--accent-vibrant-blue); /* Vibrant accent blue for active */
+            color: white;
+            font-weight: 600;
+            border-left-color: white;
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.08); /* Softer inset shadow */
+        }
+
+        .sidebar-nav a.active .fa-solid {
+            color: white;
+        }
+        /* Style for the Logout link specifically */
+        .sidebar-nav .logout-item a {
+            margin-top: auto;
+            background-color: var(--accent-red); /* Red for logout */
+            color: white;
+            font-weight: 500;
+        }
+
+        .sidebar-nav .logout-item a:hover {
+            background-color: #D34A4A; /* Slightly darker red on hover */
+            color: white;
+            border-left-color: white;
+        }
+        .sidebar-nav .logout-item a .fa-solid {
+            color: white;
+        }
+
+        /* ----- MAIN CONTENT AREA STYLES ----- */
+        .dashboard-main-content {
+            grid-area: main;
+            padding: 30px;
+            background-color: var(--main-content-blue); /* Very light blue/almost white */
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-strong); /* Softer shadow */
+            backdrop-filter: blur(8px) brightness(1.02);
+            -webkit-backdrop-filter: blur(8px) brightness(1.02);
+            border: 1px solid var(--border-subtle);
+            margin: 20px;
+            margin-top: 0;
+            overflow-y: auto;
+
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            align-content: start;
+        }
+
+        /* Styling for the individual data/info cards */
+        .info-card {
+            background-color: var(--card-blue); /* Very light blue for cards */
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 5px 15px var(--shadow-subtle); /* Very soft shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(33, 150, 243, 0.1); /* Subtle blue glow on hover */
+        }
+
+        .info-card .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-subtle); /* Subtle border for header */
+        }
+
+        .info-card .card-header .icon {
+            font-size: 2.2em;
+            color: var(--accent-vibrant-blue); /* Vibrant accent blue for icons */
+            margin-right: 15px;
+        }
+
+        .info-card .card-header h3 {
+            margin: 0;
+            font-size: 1.6em;
+            color: var(--text-light); /* Dark muted text for heading */
+            font-weight: 500;
+        }
+
+        .info-card .card-content .value {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--accent-vibrant-blue); /* Vibrant accent blue for values */
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .info-card .card-content .description {
+            font-size: 1em;
+            color: var(--text-muted); /* Muted blue for description */
+            margin-top: 0;
+        }
+
+        /* ----- Responsive Adjustments ----- */
+        @media (max-width: 768px) {
+            body {
+                grid-template-areas:
+                    "header"
+                    "sidebar"
+                    "main";
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                padding-bottom: 20px;
+                position: relative;
+            }
+
+            .dashboard-header h1,
+            .welcome-message {
+                text-align: center;
+            }
+
+            .mode-toggle {
+                position: static;
+                margin-top: 15px;
+                transform: none;
+            }
+
+            .dashboard-sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-subtle);
+                box-shadow: 0 4px 15px var(--shadow-strong);
+                padding-bottom: 10px;
+            }
+
+            .sidebar-nav ul {
+                display: flex;
+                overflow-x: auto;
+                padding: 10px 0;
+                justify-content: flex-start;
+                white-space: nowrap;
+            }
+
+            .sidebar-nav li {
+                flex: 0 0 auto;
+                margin-right: 15px;
+                margin-bottom: 0;
+            }
+
+            .sidebar-nav a {
+                min-height: auto;
+                flex-direction: row;
+                padding: 10px 15px;
+                font-size: 0.95em;
+            }
+
+            .sidebar-nav a .fa-solid {
+                margin-right: 8px;
+                font-size: 1.1em;
+            }
+
+            .dashboard-main-content {
+                margin: 0 20px 20px 20px;
+                border-radius: 15px;
+            }
+
+            .welcome-message {
+                font-size: 1.1em;
+            }
+
+            .info-card .card-header h3 {
+                font-size: 1.4em;
+            }
+
+            .info-card .card-content .value {
+                font-size: 2.8em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-header h1 {
+                font-size: 2em;
+            }
+            .welcome-message {
+                font-size: 1em;
+            }
+            .dashboard-main-content {
+                padding: 20px;
+                grid-template-columns: 1fr;
+            }
+            .info-card .card-header .icon {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="dashboard-header">
+        <div>
+            <h1>Admin Dashboard</h1>
+            <p class="welcome-message">Welcome Admin, overseeing operations!</p>
+        </div>
+        <button id="mode-toggle" class="mode-toggle" aria-label="Toggle light and dark mode">
+            <i class="fa-solid fa-sun" id="mode-icon"></i>
+        </button>
+    </header>
+
+    <nav class="dashboard-sidebar">
+        <div class="sidebar-logo">
+            <img src="https://via.placeholder.com/100x100?text=Admin" alt="Admin Logo">
+        </div>
+        <div class="sidebar-nav">
+            <ul>
+                <li><a href="09_adminAddEnum.html"><i class="fa-solid fa-user-plus"></i> Add Enumerator</a></li>
+                <li><a href="ViewEnumerators.jsp"><i class="fa-solid fa-users"></i> View All Enumerators</a></li>
+                  <li><a href="ApproveEnum.jsp"><i class="fa-solid fa-users"></i> Approved Enumerators</a></li>
+                 <li><a href="DisapproveEnum.jsp"><i class="fa-solid fa-users"></i> Disapproved Enumerators</a></li>
+                <li><a href="ViewPendingEnumerators.jsp"><i class="fa-solid fa-user-clock"></i> Review Applications</a></li>
+                <li><a href="ViewCitizens.jsp"><i class="fa-solid fa-user-group"></i> Manage Citizens</a></li>
+                <li><a href="ViewSurveyData.jsp"><i class="fa-solid fa-chart-bar"></i> Analyze Survey Data</a></li>
+                <li class="logout-item"><a href="index.html"><i class="fa-solid fa-right-from-bracket"></i> Secure Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-main-content">
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-chart-line icon"></i>
+                <h3>System Overview</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">287</div>
+                <div class="description">Total Citizens Registered</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-users icon"></i>
+                <h3>Active Enumerators</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">45</div>
+                <div class="description">Currently active enumerators</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-hourglass-start icon"></i>
+                <h3>Pending Applications</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">8</div>
+                <div class="description">Enumerator applications awaiting review</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-poll-h icon"></i>
+                <h3>Surveys Completed</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">12</div>
+                <div class="description">Surveys finalized today</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-database icon"></i>
+                <h3>Total Survey Records</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">1,560</div>
+                <div class="description">Cumulative survey data points</div>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="card-header">
+                <i class="fa-solid fa-globe icon"></i>
+                <h3>Active Campaigns</h3>
+            </div>
+            <div class="card-content">
+                <div class="value">3</div>
+                <div class="description">Ongoing survey campaigns</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const modeToggle = document.getElementById('mode-toggle');
+        const modeIcon = document.getElementById('mode-icon');
+        const body = document.body;
+
+        // Check for saved theme preference in localStorage
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.classList.add(currentTheme);
+            if (currentTheme === 'light-mode') { // This is now the "even lighter" mode
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon');
+            } else { // This is the "soft light ocean blue" mode
+                modeIcon.classList.remove('fa-moon');
+                modeIcon.classList.add('fa-sun');
+            }
+        } else {
+            // Default to "soft light ocean blue" if no preference is found
+            body.classList.add('dark-mode'); // Renaming this to 'soft-ocean-mode' might be more consistent
+            modeIcon.classList.add('fa-sun');
+        }
+
+        modeToggle.addEventListener('click', () => {
+            if (body.classList.contains('light-mode')) {
+                // Currently in "even lighter" mode, switch to "soft light ocean blue"
+                body.classList.remove('light-mode');
+                body.classList.add('dark-mode'); // This represents the 'soft-ocean-mode' now
+                modeIcon.classList.remove('fa-moon');
+                modeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                // Currently in "soft light ocean blue" mode, switch to "even lighter" mode
+                body.classList.remove('dark-mode');
+                body.classList.add('light-mode');
+                modeIcon.classList.remove('fa-sun');
+                modeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light-mode');
+            }
+        });
+    </script>
+</body>
+</html>

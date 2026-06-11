@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Reminder Saved! | Remind Me</title>
+<link
+	href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+	integrity="sha512-Fo3rlroj8iE/cwxo3m7t/wQ3v8eGz+a3f0tqI3c5tF5+5j5G3o3i/o2Kx6e9h10TfQ/g1NqI8L5g5g5g=="
+	crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+:root {
+	/* Palette based on the provided image - soft blues */ -
+	-background-light-blue: #E0F2F7;
+	/* Very light blue for overall background */ -
+	-background-darker-blue: #CDE7F0;
+	/* Slightly darker blue for gradients */ -
+	-header-blue: #A8D1E0; /* Muted blue for container */ -
+	-main-content-bg: #F0F5F9; /* A very light, almost white blue */
+	/* Text colors */ -
+	-text-dark-blue: #364F6B; /* Dark blue for primary text */ -
+	-text-muted-blue: #6A8EAE; /* Muted blue for secondary text */ -
+	-text-light: #F0F5F9; /* Light text for darker backgrounds */
+	/* Accent/Button colors */ -
+	-accent-blue-button: #007bff;
+	/* Main accent blue for buttons/active states */ -
+	-hover-blue-button: #0056b3; /* Darker blue on hover */
+	/* Success specific colors */ -
+	-success-text-color: #28A745;
+	/* A standard, clear green for success messages */ -
+	-success-pattern-color: rgba(40, 167, 69, 0.1);
+	/* Subtle green for background pattern */
+	/* Shadow and Border refinements */ -
+	-shadow-soft: rgba(0, 0, 0, 0.1); /* Lighter, more diffused shadow */ -
+	-border-soft: rgba(255, 255, 255, 0.7);
+	/* More opaque inner border for frosted effect */ -
+	-border-success-container: rgba(255, 255, 255, 0.5);
+	/* Slightly more visible border for success container */
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	height: 100vh;
+	/* Blue gradient, consistent with your app */
+	background: linear-gradient(135deg, var(- -background-light-blue) 0%,
+		var(- -background-darker-blue) 100%);
+	font-family: 'Montserrat', sans-serif; /* Changed to Montserrat */
+	display: flex;
+	flex-direction: column; /* Arrange items vertically */
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	overflow: hidden;
+	position: relative; /* For subtle background effects */
+}
+
+/* Glassmorphism container for the message */
+.success-container {
+	backdrop-filter: blur(12px);
+	background-color: rgba(255, 255, 255, 0.25);
+	/* More subtle transparency for blue theme */
+	border-radius: 20px;
+	box-shadow: 0 8px 24px var(- -shadow-soft);
+	/* Using defined shadow variable */
+	padding: 40px 30px;
+	max-width: 450px;
+	width: 90%;
+	z-index: 1; /* Ensure it's above any background elements */
+	position: relative; /* For the subtle pattern */
+	animation: fadeInScale 0.8s ease-out forwards; /* Entry animation */
+	border: 1px solid var(- -border-success-container);
+	/* Soft inner border */
+}
+
+/* Subtle pattern on the container (now blue-toned) */
+.success-container::before {
+	content: '';
+	position: absolute;
+	top: -15px;
+	left: -15px;
+	right: -15px;
+	bottom: -15px;
+	background-image: repeating-linear-gradient(45deg, var(- -success-pattern-color)
+		0px, var(- -success-pattern-color) 2px, transparent 2px, transparent
+		4px), repeating-linear-gradient(-45deg, var(- -success-pattern-color)
+		0px, var(- -success-pattern-color) 2px, transparent 2px, transparent
+		4px);
+	background-size: 10px 10px;
+	border-radius: 25px;
+	z-index: -1;
+	opacity: 0.7;
+	animation: subtlePulse 5s infinite alternate;
+}
+
+/* Main Success Message Heading */
+.success-message {
+	font-family: 'Playfair Display', serif;
+	/* Changed to Playfair Display for heading */
+	font-size: 2.8em; /* Prominent size */
+	color: var(- -success-text-color); /* Standard success green */
+	margin-bottom: 10px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.08);
+	animation: bounceIn 1s ease-out forwards; /* Animated entry */
+}
+
+/* Secondary Message / Encouragement */
+.secondary-message {
+	font-family: 'Montserrat', sans-serif;
+	/* Quicksand for a clearer message */
+	font-size: 1.2em; /* Slightly adjusted size */
+	color: var(- -text-dark-blue); /* Dark blue for secondary message */
+	margin-top: 5px; /* Less space from success message */
+	margin-bottom: 30px; /* More space before button */
+	font-weight: 500; /* Medium weight */
+	animation: fadeIn 1s ease-out forwards; /* Animated entry */
+	animation-delay: 0.3s; /* Delay after success message */
+}
+
+/* Dashboard Link Styling */
+.dashboard-link {
+	display: inline-block;
+	padding: 12px 25px;
+	margin-top: 20px;
+	/* Blue accent button background */
+	background-color: var(- -accent-blue-button);
+	color: white;
+	text-decoration: none;
+	border-radius: 25px; /* Pill shape */
+	font-weight: 600;
+	font-size: 1em;
+	box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4); /* Blue-toned shadow */
+	transition: transform 0.2s ease, box-shadow 0.2s ease, background-color
+		0.3s ease;
+}
+
+.dashboard-link:hover {
+	transform: translateY(-3px);
+	background-color: var(- -hover-blue-button);
+	box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+}
+
+.dashboard-link:active {
+	transform: translateY(0);
+	box-shadow: 0 3px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Keyframe Animations (consistent with other pages) */
+@
+keyframes fadeInScale { 0% {
+	opacity: 0;
+	transform: scale(0.8);
+}
+
+100%
+{
+opacity
+:
+ 
+1;
+transform
+:
+ 
+scale
+(1);
+
+            
+}
+}
+@
+keyframes subtlePulse { 0% {
+	opacity: 0.7;
+	transform: scale(1);
+}
+
+100%
+{
+opacity
+:
+ 
+0
+.8
+;
+
+                
+transform
+:
+ 
+scale
+(1
+.01
+);
+
+            
+}
+}
+@
+keyframes bounceIn { 0% {
+	opacity: 0;
+	transform: scale(0.3) translateY(-50px);
+}
+
+50%
+{
+opacity
+:
+ 
+1;
+transform
+:
+ 
+scale
+(1
+.05
+)
+ 
+translateY
+(10px);
+
+            
+}
+70%
+{
+transform
+:
+ 
+scale
+(0
+.95
+)
+ 
+translateY
+(-5px);
+
+            
+}
+100%
+{
+opacity
+:
+ 
+1;
+transform
+:
+ 
+scale
+(1)
+ 
+translateY
+(0);
+
+            
+}
+}
+@
+keyframes fadeIn { 0% {
+	opacity: 0;
+	transform: translateY(20px);
+}
+
+100%
+{
+opacity
+:
+ 
+1;
+transform
+:
+ 
+translateY
+(0);
+
+            
+}
+}
+
+/* Responsive Adjustments */
+@media ( max-width : 600px) {
+	.success-container {
+		padding: 30px 20px;
+	}
+	.success-message {
+		font-size: 2.2em;
+	}
+	.secondary-message {
+		font-size: 1em;
+	}
+	.dashboard-link {
+		padding: 10px 20px;
+		font-size: 0.9em;
+	}
+}
+</style>
+</head>
+<body>
+
+	<div class="success-container">
+		<h1 class="success-message">Successfully Done!</h1>
+		<p class="secondary-message">You're all set. Time to relax!</p>
+		<a href="04_adminDashboard.html" class="dashboard-link">Go to
+			Dashboard</a>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login</title>
+<style>
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	/* Lighter, soft ocean blue for the background */
+	background-color: #E0F2F7; /* Very light, serene blue */
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+	margin: 0;
+	overflow: hidden;
+	position: relative;
+	color: #333d4d; /* Darker text for contrast on light background */
+}
+
+/* Subtle background pattern (lighter version) */
+body::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-image:
+		url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="35" fill="%23C2E7F0" opacity="0.4"/><circle cx="20" cy="80" r="18" fill="%23C2E7F0" opacity="0.3"/><circle cx="80" cy="20" r="28" fill="%23C2E7F0" opacity="0.35"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%23C2E7F0" stroke-width="0.5" opacity="0.2"/></svg>');
+	background-size: 80px 80px;
+	opacity: 0.9; /* Slightly more visible on light background */
+	animation: backgroundMove 80s linear infinite;
+	z-index: -1;
+}
+
+@
+keyframes backgroundMove {from { background-position:00;
+	
+}
+
+to {
+	background-position: 100% 100%;
+}
+
+}
+.login-container {
+	background-color: #F0F8FA;
+	/* Even lighter blue for the card, almost white */
+	padding: 35px;
+	border-radius: 18px; /* Slightly more rounded */
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Softer shadow */
+	width: 380px; /* Slightly wider for a more spacious feel */
+	text-align: center;
+	transition: all 0.3s ease-in-out;
+	position: relative;
+	z-index: 1;
+	border: 1px solid #D0E6EE; /* Very subtle light blue border */
+}
+
+.login-container:hover {
+	transform: translateY(-6px) scale(1.01); /* Softer lift and scale */
+	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+	/* Slightly more visible shadow on hover */
+}
+
+.login-container h2 {
+	color: #4CAF50; /* A fresh, soft green for contrast and calm */
+	margin-bottom: 30px;
+	font-size: 34px; /* Slightly larger heading */
+	letter-spacing: 1.8px;
+	position: relative;
+	text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1);
+}
+
+.login-container h2::after {
+	content: '';
+	display: block;
+	width: 80px; /* Wider underline */
+	height: 3px; /* Thinner underline */
+	background: linear-gradient(to right, #81D4FA, #2196F3);
+	/* Soft blue gradient underline */
+	margin: 15px auto 0;
+	border-radius: 2px;
+}
+
+.form-group {
+	margin-bottom: 25px;
+	text-align: left;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 10px;
+	color: #5D728A; /* Muted blue for labels */
+	font-weight: 600;
+	font-size: 17px; /* Slightly larger label font */
+}
+
+.form-group input[type="text"], .form-group input[type="password"] {
+	width: 100%;
+	padding: 15px 20px; /* Slightly more padding */
+	border: 1px solid #B0D7E5; /* Light blue border */
+	border-radius: 10px; /* More rounded inputs */
+	box-sizing: border-box;
+	font-size: 18px;
+	color: #333d4d; /* Darker text in inputs */
+	background-color: #FFFFFF; /* White background for inputs */
+	transition: border-color 0.3s ease, box-shadow 0.3s ease,
+		background-color 0.3s ease;
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+	/* Very subtle inner shadow */
+}
+
+.form-group input[type="text"]:focus, .form-group input[type="password"]:focus
+	{
+	border-color: #81D4FA; /* Lighter blue highlight on focus */
+	box-shadow: 0 0 0 3px rgba(129, 212, 250, 0.3), inset 0 1px 3px
+		rgba(0, 0, 0, 0.08); /* Softer glow */
+	background-color: #F9FCFD; /* Slightly off-white on focus */
+	outline: none;
+}
+
+.form-group input[type="submit"] {
+	width: 100%;
+	padding: 16px; /* Larger padding */
+	background: linear-gradient(to right, #81D4FA, #2196F3);
+	/* Soft to medium blue gradient button */
+	color: white;
+	border: none;
+	border-radius: 10px; /* More rounded button */
+	cursor: pointer;
+	font-size: 22px; /* Larger font */
+	font-weight: bold;
+	letter-spacing: 1.2px;
+	transition: all 0.3s ease;
+	box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+	/* Softer button shadow */
+	text-shadow: 0.5px 0.5px 1px rgba(0, 0, 0, 0.1);
+}
+
+.form-group input[type="submit"]:hover {
+	background: linear-gradient(to right, #2196F3, #81D4FA);
+	/* Invert gradient on hover */
+	transform: translateY(-2px); /* Softer lift */
+	box-shadow: 0 7px 20px rgba(33, 150, 243, 0.4);
+}
+
+.form-group input[type="submit"]:active {
+	transform: translateY(0);
+	box-shadow: 0 3px 10px rgba(33, 150, 243, 0.2);
+}
+
+.logout-link {
+	list-style: none;
+	margin-top: 25px;
+	padding: 0;
+}
+
+.logout-link a {
+	color: #2196F3; /* Medium blue for the link */
+	text-decoration: none;
+	font-size: 17px;
+	transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.logout-link a:hover {
+	color: #0D47A1; /* Slightly darker blue on hover */
+	text-decoration: underline;
+}
+
+.error-message {
+	color: #EF5350; /* A clear, but not harsh, red for errors */
+	text-align: center;
+	margin-top: 15px;
+	font-size: 15px;
+	font-weight: bold;
+}
+</style>
+</head>
+<body>
+	<div class="login-container">
+		<h2>Admin Login</h2>
+		<form action="adminLogin" method="post">
+			<div class="form-group">
+				<label for="aemail">Username:</label> <input type="text" id="aemail"
+					name="aemail" required>
+			</div>
+			<div class="form-group">
+				<label for="apassword">Password:</label> <input type="password"
+					id="apassword" name="apassword" required>
+			</div>
+			<div class="form-group">
+				<input type="submit" value="Login">
+			</div>
+			<li class="logout-link"><a href="index.html">Back</a></li>
+		</form>
+	</div>
+</body>
+</html>
